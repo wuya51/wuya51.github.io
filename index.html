@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LarkWin — Unofficial native Windows build of Ladybird</title>
+<title>Ladybird for Windows — Unofficial native Windows build</title>
+<link rel="icon" type="image/png" href="ladybird-favicon.png">
 <meta name="description" content="LarkWin is an unofficial native Windows build of Ladybird, packaged as MSI / EXE installers.">
 <meta name="google-site-verification" content="6wL4yayFCPke0XEiuZdWD8Z2LFNIPm6Ekpczvwm8tWk">
 <style>
@@ -32,12 +33,10 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
   header { padding: 56px 0 36px; text-align: center; position: relative; }
   .logo {
-    width: 72px; height: 72px; margin: 0 auto 18px;
-    background: var(--accent); border-radius: 20px;
+    width: 64px; height: 64px; margin: 0 auto 16px;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 20px rgba(200,50,43,.22);
   }
-  .logo svg { width: 44px; height: 44px; }
+  .logo img { width: 64px; height: 64px; display: block; }
   h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -1px; }
   .sub { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
   .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -150,14 +149,9 @@
     <button type="button" data-lang="zh">简体中文</button>
   </div>
   <div class="logo" aria-hidden="true">
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 6c-9.4 0-17 7.6-17 17 0 12 8.5 19 17 19s17-7 17-19c0-9.4-7.6-17-17-17Z" fill="#fff"/>
-      <path d="M24 6v34M10.5 17.5h27M12 30h24" stroke="#c8322b" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="17" cy="12" r="3" fill="#1c1b1a"/>
-      <circle cx="31" cy="12" r="3" fill="#1c1b1a"/>
-    </svg>
+    <img src="ladybird-favicon.png" alt="Ladybird">
   </div>
-  <h1>LarkWin</h1>
+  <h1>Ladybird</h1>
   <p class="sub" data-i18n="subtitle">Unofficial native Windows build of Ladybird</p>
   <div class="badges">
     <span class="badge ver">v1.0.2</span>
@@ -246,7 +240,7 @@
 <script>
 const I18N = {
   en: {
-    docTitle: "LarkWin — Unofficial native Windows build of Ladybird",
+    docTitle: "Ladybird for Windows — Unofficial native Windows build",
     subtitle: "Unofficial native Windows build of Ladybird",
     badgePlatform: "Windows x64",
     badgePkg: "MSI / EXE installers",
@@ -277,7 +271,7 @@ const I18N = {
     footer: 'Ladybird is developed by the <a href="https://github.com/LadybirdBrowser/ladybird">Ladybird Browser Initiative</a>.<br>LarkWin is maintained by <a href="https://github.com/wuya51/LarkWin">wuya51</a> and is not affiliated with or endorsed by the Ladybird Browser Initiative.'
   },
   zh: {
-    docTitle: "LarkWin — Ladybird 浏览器 Windows 原生版（非官方）",
+    docTitle: "Ladybird for Windows — 非官方 Windows 原生构建",
     subtitle: "Ladybird 浏览器的非官方 Windows 原生构建",
     badgePlatform: "Windows x64",
     badgePkg: "MSI / EXE 安装包",
