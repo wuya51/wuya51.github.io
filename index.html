@@ -72,7 +72,7 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
     padding: 24px; box-shadow: var(--shadow);
   }
-  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; word-break: break-all; font-family: ui-monospace, Consolas, monospace; }
   .card .size { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
   .btn {
     display: block; text-align: center; text-decoration: none;
@@ -83,6 +83,14 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200,50,43,.25); }
   .btn.ghost { background: #f4f1ec; color: var(--ink); }
   .hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+  .release-line {
+    text-align: center; margin: 20px 0 0; font-size: 14px;
+  }
+  .release-line a {
+    display: inline-block; padding: 8px 16px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--panel); text-decoration: none;
+    font-weight: 600; word-break: break-all;
+  }
   a { color: var(--accent); }
   a:hover { text-decoration: underline; }
 
@@ -164,18 +172,19 @@
   <h2 data-i18n="downloadH2">Download</h2>
   <div class="cards">
     <div class="card">
-      <h3 data-i18n="exeTitle">EXE installer</h3>
+      <h3>Ladybird-1.0.2-x64-setup.exe</h3>
       <p class="size" data-i18n="exeSize">59.8 MB · NSIS</p>
       <a class="btn" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64-setup.exe" data-i18n="exeBtn">Download setup.exe</a>
       <p class="hint" data-i18n="exeHint">Language page: English by default, 简体中文 selectable. "Run Ladybird" checkbox on the final page.</p>
     </div>
     <div class="card">
-      <h3 data-i18n="msiTitle">MSI installer</h3>
+      <h3>Ladybird-1.0.2-x64.msi</h3>
       <p class="size" data-i18n="msiSize">86.0 MB · WiX</p>
       <a class="btn ghost" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64.msi" data-i18n="msiBtn">Download .msi</a>
       <p class="hint" data-i18n="msiHint">English wizard (fixed by Windows Installer), custom install path.</p>
     </div>
   </div>
+  <p class="release-line" data-i18n-html="releaseLine"></p>
   <p class="hint" style="text-align:center;margin-top:16px;" data-i18n-html="downloadNote"></p>
 </section>
 
@@ -245,15 +254,14 @@ const I18N = {
     badgeLang: "Simplified Chinese UI included",
     safety: '<strong>Security note:</strong> This is an alpha, unofficial Windows build. Unlike the official macOS/Linux builds, the Windows port has <strong>no process sandboxing</strong> — a malicious page that breaks the renderer has fewer barriers than on other platforms. Do not use it for banking, email, or other sensitive accounts. <strong>We recommend testing it in a Windows virtual machine</strong> rather than using it as your daily browser.',
     downloadH2: "Download",
-    exeTitle: "EXE installer",
+    releaseLine: 'Latest version: <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · View all downloads and release notes →</a>',
     exeSize: "59.8 MB · NSIS",
-    exeBtn: "Download setup.exe",
+    exeBtn: "Download",
     exeHint: 'Language page: English by default, 简体中文 selectable. "Run Ladybird" checkbox on the final page.',
-    msiTitle: "MSI installer",
     msiSize: "86.0 MB · WiX",
-    msiBtn: "Download .msi",
+    msiBtn: "Download",
     msiHint: "English wizard (fixed by Windows Installer), custom install path.",
-    downloadNote: 'The installer removes any previous version first, then installs from a clean state. User data (<code class="inline">%LOCALAPPDATA%\\Ladybird</code>) is kept. The VC++ runtime is bundled; no build toolchain is needed. <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">View release notes →</a>',
+    downloadNote: 'The installer removes any previous version first, then installs from a clean state. User data (<code class="inline">%LOCALAPPDATA%\\Ladybird</code>) is kept. The VC++ runtime is bundled; no build toolchain is needed.',
     featuresH2: "What's in this build",
     features: '<li>Native Windows x64 build; the browser engine is unchanged from upstream.</li><li>Installer language page defaults to English, with 简体中文 as an option.</li><li>Settings → Interface language switches English ↔ 简体中文 at any time, no restart.</li><li>The first browser window is fitted to the target screen at install time, so it no longer overflows scaled displays.</li><li>The installer offers a "Run Ladybird" checkbox on the final page.</li><li>Exe files carry an icon and VERSIONINFO; GUI subsystem, no console window.</li><li>Desktop / Start Menu shortcuts; session restore buttons fixed.</li><li>A simple, incomplete Chinese localization is included as a side feature.</li>',
     changelogH2: "What's new in v1.0.2",
@@ -279,15 +287,14 @@ const I18N = {
     badgeLang: "含简体中文界面",
     safety: '<strong>安全提示：</strong>这是 alpha 阶段的非官方构建。与官方 macOS / Linux 版不同，Windows 版<strong>没有进程沙箱</strong>——恶意网页攻破渲染进程后，隔离屏障比其他平台更少。请勿用于网银、邮箱或其他敏感账号。<strong>建议在 Windows 虚拟机中测试</strong>，不要当作日常浏览器。',
     downloadH2: "下载",
-    exeTitle: "EXE 安装向导",
+    releaseLine: '最新版本：<a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · 查看全部下载与发布说明 →</a>',
     exeSize: "59.8 MB · NSIS",
-    exeBtn: "下载 setup.exe",
+    exeBtn: "下载",
     exeHint: "语言页默认 English，可选简体中文；完成页有「Run Ladybird」勾选框。",
-    msiTitle: "MSI 安装包",
     msiSize: "86.0 MB · WiX",
-    msiBtn: "下载 .msi",
+    msiBtn: "下载",
     msiHint: "英文向导（由 Windows Installer 决定），可自定义安装路径。",
-    downloadNote: '安装包会先卸载旧版再全新安装，用户数据（<code class="inline">%LOCALAPPDATA%\\Ladybird</code>）保留，自带 VC++ 运行库，无需构建环境。<a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">查看 Release 说明 →</a>',
+    downloadNote: '安装包会先卸载旧版再全新安装，用户数据（<code class="inline">%LOCALAPPDATA%\\Ladybird</code>）保留，自带 VC++ 运行库，无需构建环境。',
     featuresH2: "这个版本有什么",
     features: '<li>原生 Windows x64 构建，浏览器引擎与上游一致。</li><li>安装向导语言页默认 English，可选简体中文。</li><li>设置页「界面语言」随时切换 English ↔ 简体中文，无需重启。</li><li>首次启动窗口自动适配屏幕，不再超出缩放后的显示器。</li><li>安装完成页新增「Run Ladybird」勾选框。</li><li>exe 带图标与版本信息，GUI 启动无黑色控制台窗口。</li><li>桌面 / 开始菜单快捷方式，会话恢复按钮已修复。</li><li>简单汉化仅作为附加功能，不完整。</li>',
     changelogH2: "v1.0.2 更新内容",
