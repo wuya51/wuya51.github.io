@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ladybird for Windows — Unofficial native Windows build</title>
-<link rel="icon" type="image/png" href="ladybird-favicon.png">
+<title>Ladybird for Windows — Unofficial native Windows build of Ladybird</title>
+<link rel="icon" type="image/png" href="ladybird-favicon.png?v=2">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
 <meta name="description" content="LarkWin is an unofficial native Windows build of Ladybird, packaged as MSI / EXE installers.">
 <meta name="google-site-verification" content="6wL4yayFCPke0XEiuZdWD8Z2LFNIPm6Ekpczvwm8tWk">
 <style>
@@ -105,11 +106,11 @@
   .changelog h3 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
   .changelog p { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
-  details {
+  .checksum {
     background: var(--panel); border: 1px solid var(--line);
     border-radius: 12px; padding: 14px 18px; margin-top: 12px;
   }
-  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .checksum-name { font-weight: 600; font-size: 14px; font-family: ui-monospace, Consolas, monospace; }
   code {
     display: block; background: #f6f4f0; border-radius: 8px;
     padding: 10px 12px; margin-top: 10px; font-size: 12px;
@@ -197,14 +198,14 @@
 
 <section>
   <h2 data-i18n="checksumH2">SHA-256 checksums</h2>
-  <details>
-    <summary>Ladybird-1.0.2-x64-setup.exe</summary>
+  <div class="checksum">
+    <div class="checksum-name">Ladybird-1.0.2-x64-setup.exe</div>
     <code>507222bfadf555578ddd751e01ee87ef8129222b76b12a1b79b3d1fed9d5f080</code>
-  </details>
-  <details>
-    <summary>Ladybird-1.0.2-x64.msi</summary>
+  </div>
+  <div class="checksum">
+    <div class="checksum-name">Ladybird-1.0.2-x64.msi</div>
     <code>0f2f2e5e55332d24608c894c9f1b51f8aee3f6fc52a5dda8b5673c8a921356ba</code>
-  </details>
+  </div>
   <p class="hint" data-i18n="checksumNote"></p>
 </section>
 
@@ -240,7 +241,7 @@
 <script>
 const I18N = {
   en: {
-    docTitle: "Ladybird for Windows — Unofficial native Windows build",
+    docTitle: "Ladybird for Windows — Unofficial native Windows build of Ladybird",
     subtitle: "Unofficial native Windows build of Ladybird",
     badgePlatform: "Windows x64",
     badgePkg: "MSI / EXE installers",
