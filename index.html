@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LarkWin — Ladybird 浏览器 Windows 原生版</title>
+<meta name="description" content="LarkWin 是 Ladybird 浏览器的非官方 Windows 原生构建，提供 MSI / EXE 安装包。">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --panel: #ffffff;
+    --ink: #1c1b1a;
+    --muted: #6b6864;
+    --line: #e8e4de;
+    --accent: #c8322b;
+    --accent-soft: #fff1f0;
+    --warn-bg: #fff8e6;
+    --warn-line: #e8c66a;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 64px 0 40px; text-align: center; }
+  .logo {
+    width: 72px; height: 72px; margin: 0 auto 18px;
+    background: var(--accent); border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(200,50,43,.22);
+  }
+  .logo svg { width: 44px; height: 44px; }
+  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -1px; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
+  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    background: #f0ede8; color: var(--muted); border: 1px solid var(--line);
+  }
+  .badge.ver { background: var(--accent-soft); color: var(--accent); border-color: #f4cfcc; font-weight: 600; }
+
+  .notice {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-radius: 14px; padding: 18px 22px; margin: 0 0 36px;
+    font-size: 14px; color: #6b5518;
+  }
+  .notice strong { color: #8a6a12; }
+
+  section { margin: 0 0 44px; }
+  h2 { font-size: 22px; margin: 0 0 16px; letter-spacing: -.3px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .card .size { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--accent); color: #fff; font-weight: 600;
+    padding: 12px 18px; border-radius: 10px; font-size: 15px;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200,50,43,.25); }
+  .btn.ghost { background: #f4f1ec; color: var(--ink); }
+  .hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .grid li { margin-bottom: 8px; }
+  ul { padding-left: 20px; margin: 0; }
+  li { font-size: 14.5px; }
+
+  .changelog {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px 26px; box-shadow: var(--shadow);
+  }
+  .changelog h3 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+  .changelog ul { margin: 0 0 18px; }
+  .changelog p { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+  details {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 18px; margin-top: 12px;
+  }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  code {
+    display: block; background: #f6f4f0; border-radius: 8px;
+    padding: 10px 12px; margin-top: 10px; font-size: 12px;
+    word-break: break-all; font-family: ui-monospace, Consolas, monospace;
+  }
+  footer {
+    border-top: 1px solid var(--line); padding: 28px 0 48px;
+    text-align: center; color: var(--muted); font-size: 13px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    .cards, .grid { grid-template-columns: 1fr; }
+    header { padding: 40px 0 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 6c-9.4 0-17 7.6-17 17 0 12 8.5 19 17 19s17-7 17-19c0-9.4-7.6-17-17-17Z" fill="#fff"/>
+      <path d="M24 6v34M10.5 17.5h27M12 30h24" stroke="#c8322b" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="17" cy="12" r="3" fill="#1c1b1a"/>
+      <circle cx="31" cy="12" r="3" fill="#1c1b1a"/>
+    </svg>
+  </div>
+  <h1>LarkWin</h1>
+  <p class="sub">Ladybird 浏览器的 Windows 原生构建（非官方）</p>
+  <div class="badges">
+    <span class="badge ver">v1.0.2</span>
+    <span class="badge">Windows x64</span>
+    <span class="badge">MSI / EXE 安装包</span>
+    <span class="badge">含简体中文界面</span>
+  </div>
+</header>
+
+<div class="notice">
+  <strong>安全提示：</strong>这是 alpha 阶段的非官方构建，Windows 版<strong>没有进程沙箱</strong>，隔离能力弱于官方 macOS / Linux 版。请勿用于网银、邮箱或其他敏感账号。<strong>建议在 Windows 虚拟机中测试</strong>，不要当作日常浏览器。
+</div>
+
+<section>
+  <h2>下载</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>EXE 安装向导</h3>
+      <p class="size">59.8 MB · NSIS</p>
+      <a class="btn" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64-setup.exe">下载 setup.exe</a>
+      <p class="hint">语言页默认 English，可选简体中文；完成页可勾选立即运行。</p>
+    </div>
+    <div class="card">
+      <h3>MSI 安装包</h3>
+      <p class="size">86.0 MB · WiX</p>
+      <a class="btn ghost" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64.msi">下载 .msi</a>
+      <p class="hint">英文向导（由 Windows Installer 决定），可自定义安装路径。</p>
+    </div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:16px;">
+    安装包会先卸载旧版再全新安装，用户数据（<code style="display:inline;padding:0;background:none">%LOCALAPPDATA%\Ladybird</code>）保留，自带 VC++ 运行库，无需构建环境。
+    <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2" style="color:var(--accent)">查看 Release 说明 →</a>
+  </p>
+</section>
+
+<section>
+  <h2>这个版本有什么</h2>
+  <ul class="grid">
+    <li>原生 Windows x64 构建，浏览器引擎与上游一致</li>
+    <li>安装向导默认英文，可选简体中文并作为首次界面语言</li>
+    <li>设置页随时切换 English ↔ 简体中文，无需重启</li>
+    <li>首次启动窗口自动适配屏幕，不再超出缩放后的显示器</li>
+    <li>安装完成页可勾选「运行 Ladybird」，装完直接打开</li>
+    <li>exe 带图标与版本信息，GUI 启动无黑色控制台窗口</li>
+    <li>桌面 / 开始菜单快捷方式，会话恢复按钮已修复</li>
+    <li>简单汉化仅作为附加功能，不完整</li>
+  </ul>
+</section>
+
+<section>
+  <h2>v1.0.2 相对 v1.0.1 的更新</h2>
+  <div class="changelog">
+    <h3>1.0.2</h3>
+    <ul>
+      <li>安装完成页新增「Run Ladybird」勾选框，EXE 与 MSI 均支持，默认勾选，并通过 explorer 降权启动。</li>
+      <li>补充安全说明：alpha 非官方构建、Windows 无进程沙箱、建议虚拟机测试。</li>
+      <li>版本号与资产文件名全量同步至 1.0.2。</li>
+    </ul>
+    <p>窗口首次启动适配屏幕是 v1.0.1 的改动；浏览器本体未重新编译，引擎仍基于上游 commit 830fbef。</p>
+  </div>
+</section>
+
+<section>
+  <h2>校验值（SHA-256）</h2>
+  <details>
+    <summary>Ladybird-1.0.2-x64-setup.exe</summary>
+    <code>507222bfadf555578ddd751e01ee87ef8129222b76b12a1b79b3d1fed9d5f080</code>
+  </details>
+  <details>
+    <summary>Ladybird-1.0.2-x64.msi</summary>
+    <code>0f2f2e5e55332d24608c894c9f1b51f8aee3f6fc52a5dda8b5673c8a921356ba</code>
+  </details>
+  <p class="hint">安装包未做代码签名，首次运行可能触发 SmartScreen 提示。请核对校验值后使用。</p>
+</section>
+
+<section>
+  <h2>已知限制</h2>
+  <ul>
+    <li>实验性上游 Windows 目标，稳定性不如正式发行的浏览器。</li>
+    <li>汉化仅覆盖设置页、关于页与 Qt 菜单；历史、下载、书签页仍为英文。</li>
+    <li>MSI 向导语言由 Windows Installer 决定，固定为英文；想用中文安装界面请用 EXE。</li>
+    <li>浏览器目前没有内置 DevTools 控制台，需借助 Firefox DevTools 客户端。</li>
+    <li>浏览器 <code style="display:inline;padding:0;background:none">about:version</code> 页仍显示上游版本 0.1.0，下次更新时同步。</li>
+  </ul>
+</section>
+
+<footer>
+  <p>
+    Ladybird 浏览器由 <a href="https://github.com/LadybirdBrowser/ladybird">Ladybird Browser Initiative</a> 开发。<br>
+    本 Windows 构建由 <a href="https://github.com/wuya51/LarkWin">wuya51</a> 维护，与之无关，不含官方背书。<br>
+    源码、构建方法与跟随上游更新的流程见 GitHub 仓库。
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
