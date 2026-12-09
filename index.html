@@ -10,184 +10,338 @@
 <meta name="google-site-verification" content="0LsPDw5-SD_X6VWTJaxB4F3sU4TzAd44S9Bmk-8dXTM">
 <style>
   :root {
-    --bg: #fbfaf8;
+    --bg: #faf9fd;
     --panel: #ffffff;
-    --ink: #1c1b1a;
-    --muted: #6b6864;
-    --line: #e8e4de;
-    --accent: #c8322b;
-    --accent-soft: #fff1f0;
-    --warn-bg: #fff8e6;
-    --warn-line: #e8c66a;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+    --ink: #1d1b2e;
+    --muted: #706b82;
+    --line: #e9e6f2;
+    --accent: #7048d8;
+    --accent-2: #9b6bff;
+    --accent-soft: #f3eeff;
+    --warn-bg: #fff9e8;
+    --warn-line: #ecd089;
+    --shadow: 0 1px 2px rgba(30,20,70,.04), 0 12px 32px rgba(40,25,90,.07);
+    --shadow-lift: 0 18px 44px -14px rgba(70,40,140,.28);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: radial-gradient(1100px 520px at 82% -8%, rgba(112,72,216,.10), transparent 60%),
+                radial-gradient(760px 420px at -8% 22%, rgba(155,107,255,.07), transparent 62%),
+                var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 56px 0 36px; text-align: center; position: relative; }
-  .logo {
-    width: 64px; height: 64px; margin: 0 auto 16px;
-    display: flex; align-items: center; justify-content: center;
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 99;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .1s linear;
   }
-  .logo img { width: 64px; height: 64px; display: block; }
-  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -1px; }
-  .sub { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
-  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .badge {
-    font-size: 12px; padding: 4px 10px; border-radius: 999px;
-    background: #f0ede8; color: var(--muted); border: 1px solid var(--line);
+  #toTop {
+    position: fixed; right: 22px; bottom: 22px; z-index: 98;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--accent);
+    box-shadow: var(--shadow-lift); font-size: 18px; line-height: 1;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+    transform: translateY(8px);
   }
-  .badge.ver { background: var(--accent-soft); color: var(--accent); border-color: #f4cfcc; font-weight: 600; }
+  #toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+  #toTop:hover { transform: translateY(-3px); }
 
   .lang-switch {
-    position: absolute; top: 0; right: 24px;
+    position: absolute; top: 0; right: 0;
     display: inline-flex; border: 1px solid var(--line);
-    border-radius: 999px; overflow: hidden; background: #fff;
+    border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.85);
+    backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(40,25,90,.05);
   }
   .lang-switch button {
     border: 0; background: transparent; cursor: pointer;
-    padding: 6px 14px; font-size: 12px; color: var(--muted);
-    font-family: inherit;
+    padding: 7px 15px; font-size: 12px; color: var(--muted);
+    font-family: inherit; transition: background .2s, color .2s;
   }
+  .lang-switch button:hover { color: var(--accent); }
   .lang-switch button.active { background: var(--ink); color: #fff; font-weight: 600; }
 
-  .notice {
+  .hero { position: relative; padding: 54px 0 30px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: 52px; align-items: center;
+  }
+  .hero-copy > * { animation: rise .72s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-copy > *:nth-child(1) { animation-delay: .04s; }
+  .hero-copy > *:nth-child(2) { animation-delay: .11s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .18s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .25s; }
+  .hero-copy > *:nth-child(5) { animation-delay: .32s; }
+  .hero-copy > *:nth-child(6) { animation-delay: .39s; }
+
+  .logo { width: 66px; height: 66px; margin: 0 0 20px; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .logo::before {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%;
+    border: 2px dashed rgba(112,72,216,.32);
+    animation: spin 26s linear infinite;
+  }
+  .logo img { width: 62px; height: 62px; display: block; position: relative; }
+
+  h1 {
+    font-size: clamp(34px, 4.4vw, 48px); margin: 0 0 10px;
+    letter-spacing: -1.6px; line-height: 1.16;
+    background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 105%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .badge {
+    font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    background: #f2f0f8; color: var(--muted); border: 1px solid var(--line);
+  }
+  .badge.ver {
+    background: var(--accent-soft); color: var(--accent);
+    border-color: rgba(112,72,216,.24); font-weight: 700;
+  }
+
+  .hero-downloads { display: grid; gap: 12px; max-width: 490px; }
+  .dl-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .dl-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: rgba(112,72,216,.32); }
+  .dl-card .info { min-width: 0; flex: 1; }
+  .dl-card h3 {
+    margin: 0; font-size: 14px; word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 600;
+  }
+  .dl-card .size { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .dl-card .btn {
+    flex: 0 0 auto; padding: 9px 20px; font-size: 13px; border-radius: 9px;
+    position: relative; overflow: hidden;
+  }
+  .dl-card .btn.ghost { background: #f2f0f8; color: var(--ink); }
+  .btn::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+    transform: skewX(-20deg); transition: left .55s ease; pointer-events: none;
+  }
+  .btn:hover::after { left: 130%; }
+
+  .release-line { margin: 18px 0 0; font-size: 14px; }
+  .release-line a {
+    display: inline-block; padding: 8px 17px; border: 1px solid rgba(112,72,216,.25);
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    text-decoration: none; font-weight: 600;
+    transition: background .2s, transform .2s;
+  }
+  .release-line a:hover { background: #e9ddff; transform: translateY(-1px); text-decoration: none; }
+
+  .shot-wrap { position: relative; padding: 16px 4px 26px 18px; animation: rise .95s .22s both; }
+  .shot-wrap::before {
+    content: ""; position: absolute; inset: 0 0 18px 22px;
+    background: linear-gradient(135deg, var(--accent), #b69aff);
+    border-radius: 26px; opacity: .16; filter: blur(4px);
+  }
+  .shot {
+    position: relative; border-radius: 13px; overflow: hidden;
+    border: 1px solid rgba(112,72,216,.20); background: #fff;
+    box-shadow: 0 34px 70px -24px rgba(45,25,95,.42);
+    transform: perspective(1500px) rotateY(-4deg) rotateX(1.5deg);
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s;
+  }
+  .shot:hover {
+    transform: perspective(1500px) rotateY(0) rotateX(0) translateY(-5px);
+    box-shadow: 0 40px 80px -24px rgba(45,25,95,.48);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot-tag {
+    position: absolute; right: -6px; bottom: 8px; z-index: 2;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 13px; font-size: 12px; color: var(--muted); font-weight: 600;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .notice-wrap {
+    display: flex; gap: 14px; align-items: flex-start;
     background: var(--warn-bg); border: 1px solid var(--warn-line);
-    border-radius: 14px; padding: 18px 22px; margin: 0 0 36px;
+    border-left: 4px solid #d9a92c;
+    border-radius: 14px; padding: 17px 20px; margin: 18px 0 52px;
     font-size: 14px; color: #6b5518;
   }
-  .notice strong { color: #8a6a12; }
+  .notice-wrap svg { flex: 0 0 auto; margin-top: 2px; }
+  .notice strong { color: #81600d; }
 
-  section { margin: 0 0 44px; }
-  h2 { font-size: 22px; margin: 0 0 16px; letter-spacing: -.3px; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  section { margin: 0 0 52px; }
+  h2 {
+    font-size: 22px; margin: 0 0 18px; letter-spacing: -.35px;
+    display: flex; align-items: center; gap: 11px;
+  }
+  h2::before {
+    content: ""; width: 4px; height: 21px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
   .card {
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
     padding: 24px; box-shadow: var(--shadow);
   }
-  .card h3 { margin: 0 0 6px; font-size: 16px; word-break: break-all; font-family: ui-monospace, Consolas, monospace; }
-  .card .size { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
-  .btn {
-    display: block; text-align: center; text-decoration: none;
-    background: var(--accent); color: #fff; font-weight: 600;
-    padding: 12px 18px; border-radius: 10px; font-size: 15px;
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200,50,43,.25); }
-  .btn.ghost { background: #f4f1ec; color: var(--ink); }
   .hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
-  .release-line {
-    text-align: center; margin: 20px 0 0; font-size: 14px;
-  }
-  .release-line a {
-    display: inline-block; padding: 8px 16px; border: 1px solid var(--line);
-    border-radius: 999px; background: var(--panel); text-decoration: none;
-    font-weight: 600; word-break: break-all;
-  }
-  a { color: var(--accent); }
-  a:hover { text-decoration: underline; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
   ul { padding-left: 20px; margin: 0; }
-  li { font-size: 14.5px; margin-bottom: 8px; }
+  li { font-size: 14.5px; margin-bottom: 9px; }
+  li::marker { color: var(--accent); }
 
   .changelog {
     background: var(--panel); border: 1px solid var(--line);
-    border-radius: 16px; padding: 22px 26px; box-shadow: var(--shadow);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 22px 26px; box-shadow: var(--shadow);
   }
   .changelog h3 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
-  .changelog p { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .changelog p { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 
   .checksum {
     background: var(--panel); border: 1px solid var(--line);
     border-radius: 12px; padding: 14px 18px; margin-top: 12px;
+    transition: border-color .2s;
   }
+  .checksum:hover { border-color: rgba(112,72,216,.3); }
   .checksum-name { font-weight: 600; font-size: 14px; font-family: ui-monospace, Consolas, monospace; }
   code {
-    display: block; background: #f6f4f0; border-radius: 8px;
+    display: block; background: #f5f3fb; border-radius: 8px;
     padding: 10px 12px; margin-top: 10px; font-size: 12px;
     word-break: break-all; font-family: ui-monospace, Consolas, monospace;
+    color: #40395e;
   }
-  code.inline { display: inline; padding: 0 3px; background: #f6f4f0; }
+  code.inline { display: inline; padding: 0 3px; background: #f5f3fb; }
 
   .repo-card {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
     padding: 18px 22px; margin-bottom: 12px; box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
   }
+  .repo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: rgba(112,72,216,.3); }
   .repo-card .meta { min-width: 0; }
   .repo-card h3 { margin: 0; font-size: 16px; word-break: break-all; }
   .repo-card p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .repo-card .btn { flex: 0 0 auto; padding: 9px 16px; font-size: 13px; }
 
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(135deg, var(--accent), #875ae6);
+    color: #fff; font-weight: 600;
+    padding: 12px 18px; border-radius: 10px; font-size: 15px;
+    box-shadow: 0 5px 14px rgba(112,72,216,.22);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(112,72,216,.3); text-decoration: none; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+
   footer {
     border-top: 1px solid var(--line); padding: 28px 0 48px;
     text-align: center; color: var(--muted); font-size: 13px;
   }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .72s ease, transform .72s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+    .shot-wrap { max-width: 620px; }
+    .hero { padding-top: 46px; }
+  }
   @media (max-width: 640px) {
-    h1 { font-size: 30px; }
-    .cards, .grid { grid-template-columns: 1fr; }
-    header { padding: 76px 0 28px; }
-    .lang-switch { top: 12px; right: 50%; transform: translateX(50%); }
+    h1 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr; }
+    .lang-switch { position: static; margin: 0 0 24px auto; width: fit-content; }
     .repo-card { flex-direction: column; align-items: stretch; }
+    .dl-card { flex-wrap: wrap; }
+    .dl-card .btn { width: 100%; }
+    .notice-wrap { flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important; transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
+
 <div class="wrap">
 
-<header>
+<header class="hero">
   <div class="lang-switch" role="group" aria-label="Language">
     <button type="button" data-lang="en" class="active">English</button>
     <button type="button" data-lang="zh">简体中文</button>
   </div>
-  <div class="logo" aria-hidden="true">
-    <img src="ladybird-favicon.png" alt="Ladybird">
-  </div>
-  <h1>Ladybird for Windows</h1>
-  <p class="sub" data-i18n="subtitle">Unofficial native Windows build of Ladybird</p>
-  <div class="badges">
-    <span class="badge ver">v1.0.2</span>
-    <span class="badge" data-i18n="badgePlatform">Windows x64</span>
-    <span class="badge" data-i18n="badgePkg">MSI / EXE installers</span>
-    <span class="badge" data-i18n="badgeLang">Simplified Chinese UI included</span>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="logo" aria-hidden="true">
+        <img src="ladybird-favicon.png" alt="Ladybird">
+      </div>
+      <h1>Ladybird for Windows</h1>
+      <p class="sub" data-i18n="subtitle">Unofficial native Windows build of Ladybird</p>
+      <div class="badges">
+        <span class="badge ver">v1.0.2</span>
+        <span class="badge" data-i18n="badgePlatform">Windows x64</span>
+        <span class="badge" data-i18n="badgePkg">MSI / EXE installers</span>
+        <span class="badge" data-i18n="badgeLang">Simplified Chinese UI included</span>
+      </div>
+      <div class="hero-downloads">
+        <div class="dl-card">
+          <div class="info">
+            <h3>Ladybird-1.0.2-x64-setup.exe</h3>
+            <p class="size" data-i18n="exeSize">59.8 MB · NSIS</p>
+          </div>
+          <a class="btn" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64-setup.exe" data-i18n="exeBtn">Download</a>
+        </div>
+        <div class="dl-card">
+          <div class="info">
+            <h3>Ladybird-1.0.2-x64.msi</h3>
+            <p class="size" data-i18n="msiSize">86.0 MB · WiX</p>
+          </div>
+          <a class="btn ghost" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64.msi" data-i18n="msiBtn">Download</a>
+        </div>
+      </div>
+      <p class="release-line" data-i18n-html="releaseLine"></p>
+    </div>
+    <div class="shot-wrap">
+      <div class="shot">
+        <img src="browser-shot.png" alt="Ladybird settings — Appearance">
+      </div>
+      <span class="shot-tag" data-i18n="shotTag">Native Windows UI</span>
+    </div>
   </div>
 </header>
 
-<div class="notice" data-i18n-html="safety"></div>
+<div class="notice-wrap reveal">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="#c08c1a" stroke-width="1.8"/>
+    <path d="M12 7v6.5" stroke="#c08c1a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="17" r="1.2" fill="#c08c1a"/>
+  </svg>
+  <div class="notice" data-i18n-html="safety"></div>
+</div>
 
-<section>
-  <h2 data-i18n="downloadH2">Download</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Ladybird-1.0.2-x64-setup.exe</h3>
-      <p class="size" data-i18n="exeSize">59.8 MB · NSIS</p>
-      <a class="btn" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64-setup.exe" data-i18n="exeBtn">Download setup.exe</a>
-    </div>
-    <div class="card">
-      <h3>Ladybird-1.0.2-x64.msi</h3>
-      <p class="size" data-i18n="msiSize">86.0 MB · WiX</p>
-      <a class="btn ghost" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64.msi" data-i18n="msiBtn">Download .msi</a>
-    </div>
-  </div>
-  <p class="release-line" data-i18n-html="releaseLine"></p>
-  <p class="hint" style="text-align:center;margin-top:16px;" data-i18n-html="downloadNote"></p>
-</section>
-
-<section>
+<section class="reveal">
   <h2 data-i18n="featuresH2">What's in this build</h2>
   <ul class="grid" data-i18n-html="features"></ul>
 </section>
 
-<section>
+<section class="reveal">
   <h2 data-i18n="changelogH2">What's new in v1.0.2</h2>
   <div class="changelog">
     <h3 data-i18n="changelogTitle">1.0.2</h3>
@@ -196,7 +350,7 @@
   </div>
 </section>
 
-<section>
+<section class="reveal">
   <h2 data-i18n="checksumH2">SHA-256 checksums</h2>
   <div class="checksum">
     <div class="checksum-name">Ladybird-1.0.2-x64-setup.exe</div>
@@ -209,12 +363,12 @@
   <p class="hint" data-i18n="checksumNote"></p>
 </section>
 
-<section>
+<section class="reveal">
   <h2 data-i18n="limitationsH2">Known limitations</h2>
   <ul data-i18n-html="limitations"></ul>
 </section>
 
-<section>
+<section class="reveal">
   <h2 data-i18n="sourceH2">Source code</h2>
   <div class="repo-card">
     <div class="meta">
@@ -246,14 +400,13 @@ const I18N = {
     badgePlatform: "Windows x64",
     badgePkg: "MSI / EXE installers",
     badgeLang: "Simplified Chinese UI included",
+    shotTag: "Native Windows UI",
     safety: '<strong>Security note:</strong> This is an alpha, unofficial Windows build. Unlike the official macOS/Linux builds, the Windows port has <strong>no process sandboxing</strong> — a malicious page that breaks the renderer has fewer barriers than on other platforms. Do not use it for banking, email, or other sensitive accounts. <strong>We recommend testing it in a Windows virtual machine</strong> rather than using it as your daily browser.',
-    downloadH2: "Download",
     releaseLine: 'Latest version: <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · View all downloads and release notes →</a>',
     exeSize: "59.8 MB · NSIS",
     exeBtn: "Download",
     msiSize: "86.0 MB · WiX",
     msiBtn: "Download",
-    downloadNote: 'The installer removes any previous version first, then installs from a clean state. User data (<code class="inline">%LOCALAPPDATA%\\Ladybird</code>) is kept. The VC++ runtime is bundled; no build toolchain is needed.',
     featuresH2: "What's in this build",
     features: '<li>Native Windows x64 build; the browser engine is unchanged from upstream.</li><li>Installer language page defaults to English, with 简体中文 as an option.</li><li>Settings → Interface language switches English ↔ 简体中文 at any time, no restart.</li><li>The first browser window is fitted to the target screen at install time, so it no longer overflows scaled displays.</li><li>The installer offers a "Run Ladybird" checkbox on the final page.</li><li>Exe files carry an icon and VERSIONINFO; GUI subsystem, no console window.</li><li>Desktop / Start Menu shortcuts; session restore buttons fixed.</li><li>A simple, incomplete Chinese localization is included as a side feature.</li>',
     changelogH2: "What's new in v1.0.2",
@@ -277,14 +430,13 @@ const I18N = {
     badgePlatform: "Windows x64",
     badgePkg: "MSI / EXE 安装包",
     badgeLang: "含简体中文界面",
+    shotTag: "原生 Windows 界面",
     safety: '<strong>安全提示：</strong>这是 alpha 阶段的非官方构建。与官方 macOS / Linux 版不同，Windows 版<strong>没有进程沙箱</strong>——恶意网页攻破渲染进程后，隔离屏障比其他平台更少。请勿用于网银、邮箱或其他敏感账号。<strong>建议在 Windows 虚拟机中测试</strong>，不要当作日常浏览器。',
-    downloadH2: "下载",
     releaseLine: '最新版本：<a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · 查看全部下载与发布说明 →</a>',
     exeSize: "59.8 MB · NSIS",
     exeBtn: "下载",
     msiSize: "86.0 MB · WiX",
     msiBtn: "下载",
-    downloadNote: '安装包会先卸载旧版再全新安装，用户数据（<code class="inline">%LOCALAPPDATA%\\Ladybird</code>）保留，自带 VC++ 运行库，无需构建环境。',
     featuresH2: "这个版本有什么",
     features: '<li>原生 Windows x64 构建，浏览器引擎与上游一致。</li><li>安装向导语言页默认 English，可选简体中文。</li><li>设置页「界面语言」随时切换 English ↔ 简体中文，无需重启。</li><li>首次启动窗口自动适配屏幕，不再超出缩放后的显示器。</li><li>安装完成页新增「Run Ladybird」勾选框。</li><li>exe 带图标与版本信息，GUI 启动无黑色控制台窗口。</li><li>桌面 / 开始菜单快捷方式，会话恢复按钮已修复。</li><li>简单汉化仅作为附加功能，不完整。</li>',
     changelogH2: "v1.0.2 更新内容",
@@ -331,6 +483,37 @@ document.querySelectorAll('.lang-switch button').forEach(function (btn) {
 var saved = 'en';
 try { saved = localStorage.getItem('larkwin-lang') || 'en'; } catch (e) {}
 applyLang(saved === 'zh' ? 'zh' : 'en');
+
+// Scroll reveal
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+}
+
+// Reading progress + back to top
+var progress = document.getElementById('progress');
+var toTop = document.getElementById('toTop');
+function onScroll() {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+  progress.style.width = pct + '%';
+  toTop.classList.toggle('show', (h.scrollTop || document.body.scrollTop) > 500);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+toTop.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 </script>
 </body>
 </html>
