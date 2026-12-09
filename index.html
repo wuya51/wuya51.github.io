@@ -173,7 +173,42 @@
   .notice-wrap svg { flex: 0 0 auto; margin-top: 2px; }
   .notice strong { color: #81600d; }
 
-  section { margin: 0 0 52px; }
+  section { margin: 0 0 40px; }
+  .quick-facts {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 34px;
+  }
+  .quick-facts span {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 15px; font-size: 13px; color: var(--ink); box-shadow: var(--shadow);
+  }
+  .quick-facts span::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: 0 0 auto;
+  }
+  details.more {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    box-shadow: var(--shadow); overflow: hidden; margin-bottom: 34px;
+  }
+  details.more > summary {
+    cursor: pointer; list-style: none; padding: 16px 22px;
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    display: flex; align-items: center; justify-content: space-between;
+    user-select: none;
+  }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after {
+    content: "+"; font-size: 20px; font-weight: 400; line-height: 1;
+    transition: transform .25s;
+  }
+  details.more[open] > summary::after { transform: rotate(45deg); }
+  details.more .more-body { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+  details.more h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin: 20px 0 10px;
+  }
+  details.more ul { margin: 0; }
+  details.more li { font-size: 13.5px; margin-bottom: 7px; }
   h2 {
     font-size: 22px; margin: 0 0 18px; letter-spacing: -.35px;
     display: flex; align-items: center; gap: 11px;
@@ -216,6 +251,18 @@
   }
   code.inline { display: inline; padding: 0 3px; background: #f5f3fb; }
 
+  .repo-inline { display: flex; flex-wrap: wrap; gap: 12px; }
+  .repo-inline a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 18px; font-size: 14px; font-weight: 600;
+    text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .repo-inline a:hover {
+    transform: translateY(-2px); border-color: rgba(112,72,216,.4);
+    box-shadow: var(--shadow-lift); color: var(--accent); text-decoration: none;
+  }
   .repo-card {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
@@ -347,19 +394,7 @@
   <div class="notice" data-i18n-html="safety"></div>
 </div>
 
-<section class="reveal">
-  <h2 data-i18n="featuresH2">What's in this build</h2>
-  <ul class="grid" data-i18n-html="features"></ul>
-</section>
-
-<section class="reveal">
-  <h2 data-i18n="changelogH2">What's new in v1.0.2</h2>
-  <div class="changelog">
-    <h3 data-i18n="changelogTitle">1.0.2</h3>
-    <ul data-i18n-html="changelog"></ul>
-    <p data-i18n="changelogNote"></p>
-  </div>
-</section>
+<div class="quick-facts reveal" data-i18n-html="quickFacts"></div>
 
 <section class="reveal">
   <h2 data-i18n="checksumH2">SHA-256 checksums</h2>
@@ -374,26 +409,24 @@
   <p class="hint" data-i18n="checksumNote"></p>
 </section>
 
-<section class="reveal">
-  <h2 data-i18n="limitationsH2">Known limitations</h2>
-  <ul data-i18n-html="limitations"></ul>
-</section>
+<details class="more reveal">
+  <summary data-i18n="moreLabel">Details, changelog and known limitations</summary>
+  <div class="more-body">
+    <h3 data-i18n="featuresH2">What's in this build</h3>
+    <ul data-i18n-html="features"></ul>
+    <h3 data-i18n="changelogH2">What's new in v1.0.2</h3>
+    <ul data-i18n-html="changelog"></ul>
+    <p class="hint" data-i18n="changelogNote"></p>
+    <h3 data-i18n="limitationsH2">Known limitations</h3>
+    <ul data-i18n-html="limitations"></ul>
+  </div>
+</details>
 
 <section class="reveal">
   <h2 data-i18n="sourceH2">Source code</h2>
-  <div class="repo-card">
-    <div class="meta">
-      <h3>LadybirdBrowser/ladybird</h3>
-      <p data-i18n="officialDesc">The official upstream browser engine and source repository.</p>
-    </div>
-    <a class="btn ghost" href="https://github.com/LadybirdBrowser/ladybird" target="_blank" rel="noopener" data-i18n="officialBtn">Official repository</a>
-  </div>
-  <div class="repo-card">
-    <div class="meta">
-      <h3>wuya51/LarkWin</h3>
-      <p data-i18n="larkwinDesc">My native Windows build of Ladybird, with installers and a simple, incomplete Chinese localization.</p>
-    </div>
-    <a class="btn" href="https://github.com/wuya51/LarkWin" target="_blank" rel="noopener" data-i18n="larkwinBtn">Windows build repository</a>
+  <div class="repo-inline">
+    <a href="https://github.com/LadybirdBrowser/ladybird" target="_blank" rel="noopener" data-i18n-html="officialInline">Official Ladybird repository ↗</a>
+    <a href="https://github.com/wuya51/LarkWin" target="_blank" rel="noopener" data-i18n-html="larkwinInline">Windows build repository (wuya51/LarkWin) ↗</a>
   </div>
 </section>
 
@@ -412,7 +445,11 @@ const I18N = {
     badgePkg: "MSI / EXE installers",
     badgeLang: "Simplified Chinese UI included",
     shotTag: "Native Windows UI",
-    safety: '<strong>Security note:</strong> This is an alpha, unofficial Windows build. Unlike the official macOS/Linux builds, the Windows port has <strong>no process sandboxing</strong> — a malicious page that breaks the renderer has fewer barriers than on other platforms. Do not use it for banking, email, or other sensitive accounts. <strong>We recommend testing it in a Windows virtual machine</strong> rather than using it as your daily browser.',
+    safety: '<strong>Alpha, unofficial build — Windows has no process sandbox.</strong> Do not use for banking, email or other sensitive accounts; test in a virtual machine rather than as your daily browser.',
+    quickFacts: '<span>Native Windows x64 build</span><span>English / 简体中文 UI</span><span>First window fits your screen</span><span>Runtime bundled — no build tools needed</span><span>Not code-signed</span>',
+    moreLabel: "Details, changelog and known limitations",
+    officialInline: "Official Ladybird repository ↗",
+    larkwinInline: "Windows build repository (wuya51/LarkWin) ↗",
     releaseLine: 'Latest version: <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · View all downloads and release notes →</a>',
     exeSize: "59.8 MB · NSIS",
     exeBtn: "Download",
@@ -442,7 +479,11 @@ const I18N = {
     badgePkg: "MSI / EXE 安装包",
     badgeLang: "含简体中文界面",
     shotTag: "原生 Windows 界面",
-    safety: '<strong>安全提示：</strong>这是 alpha 阶段的非官方构建。与官方 macOS / Linux 版不同，Windows 版<strong>没有进程沙箱</strong>——恶意网页攻破渲染进程后，隔离屏障比其他平台更少。请勿用于网银、邮箱或其他敏感账号。<strong>建议在 Windows 虚拟机中测试</strong>，不要当作日常浏览器。',
+    safety: '<strong>alpha 非官方构建，Windows 版无进程沙箱。</strong>请勿用于网银、邮箱等敏感账号；建议在虚拟机中测试，不要当日常浏览器。',
+    quickFacts: '<span>原生 Windows x64 构建</span><span>English / 简体中文界面</span><span>首次窗口自动适配屏幕</span><span>自带运行库，无需构建环境</span><span>未做代码签名</span>',
+    moreLabel: "详细信息、更新记录与已知限制",
+    officialInline: "Ladybird 官方仓库 ↗",
+    larkwinInline: "Windows 构建仓库（wuya51/LarkWin）↗",
     releaseLine: '最新版本：<a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · 查看全部下载与发布说明 →</a>',
     exeSize: "59.8 MB · NSIS",
     exeBtn: "下载",
