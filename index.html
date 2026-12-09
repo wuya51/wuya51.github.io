@@ -141,9 +141,13 @@
   }
   .btn:hover::after { left: 130%; }
 
-  .release-line { margin: 18px 0 0; font-size: 14px; }
+  .release-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 18px 0 0; font-size: 13px; color: var(--muted); text-align: left;
+  }
   .release-line a {
-    display: inline-block; padding: 8px 17px; border: 1px solid rgba(112,72,216,.25);
+    flex: 0 0 auto; white-space: nowrap;
+    padding: 7px 14px; border: 1px solid rgba(112,72,216,.25);
     border-radius: 999px; background: var(--accent-soft); color: var(--accent);
     text-decoration: none; font-weight: 600;
     transition: background .2s, transform .2s;
@@ -385,7 +389,10 @@
           <a class="btn ghost" href="https://github.com/wuya51/LarkWin/releases/download/v1.0.2/Ladybird-1.0.2-x64.msi" data-i18n="msiBtn">Download</a>
         </div>
       </div>
-      <p class="release-line" data-i18n-html="releaseLine"></p>
+      <p class="release-line">
+        <span data-i18n="releaseLabel">Latest version</span>
+        <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2" data-i18n="releaseBtn">v1.0.2 · Release notes →</a>
+      </p>
     </div>
     <div class="shot-wrap">
       <div class="shot">
@@ -461,7 +468,8 @@ const I18N = {
     moreLabel: "Details, changelog and known limitations",
     officialInline: "Official Ladybird repository ↗",
     larkwinInline: "Windows build repository (wuya51/LarkWin) ↗",
-    releaseLine: 'Latest version: <a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · View all downloads and release notes →</a>',
+    releaseLabel: "Latest version",
+    releaseBtn: "v1.0.2 · Release notes →",
     exeSize: "59.8 MB · NSIS",
     exeBtn: "Download",
     msiSize: "86.0 MB · WiX",
@@ -495,7 +503,8 @@ const I18N = {
     moreLabel: "详细信息、更新记录与已知限制",
     officialInline: "Ladybird 官方仓库 ↗",
     larkwinInline: "Windows 构建仓库（wuya51/LarkWin）↗",
-    releaseLine: '最新版本：<a href="https://github.com/wuya51/LarkWin/releases/tag/v1.0.2">v1.0.2 · 查看全部下载与发布说明 →</a>',
+    releaseLabel: "最新版本",
+    releaseBtn: "v1.0.2 · 发布说明 →",
     exeSize: "59.8 MB · NSIS",
     exeBtn: "下载",
     msiSize: "86.0 MB · WiX",
